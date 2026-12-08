@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T10:51:18.223730",
-  "date": "2026-12-07",
+  "generated_at": "2026-12-08T12:41:25.896583",
+  "date": "2026-12-08",
   "mock_entity_count": 5,
   "mock_template_count": 3,
   "entity_kinds": [
-    "API",
+    "Component",
     "System",
-    "Component"
+    "API"
   ],
   "template_names": [
     "python-microservice",
