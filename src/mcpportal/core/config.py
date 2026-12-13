@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+
 from pydantic import BaseModel, Field
 
 
@@ -16,7 +17,7 @@ class PortalConfig(BaseModel):
     use_mock: bool = Field(False, description="Use mock data when Backstage unavailable")
 
     @classmethod
-    def from_env(cls) -> "PortalConfig":
+    def from_env(cls) -> PortalConfig:
         return cls(
             backstage_url=os.environ.get("BACKSTAGE_URL", ""),
             backstage_token=os.environ.get("BACKSTAGE_TOKEN", ""),

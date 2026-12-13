@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
+
 from mcpportal.core.config import PortalConfig
-from mcpportal.tools.catalog import search_catalog, get_entity, get_ownership, get_dependencies
+from mcpportal.tools.catalog import get_dependencies, get_entity, get_ownership, search_catalog
 from mcpportal.tools.docs import get_techdocs, list_templates, scaffold_service
 
 
@@ -65,8 +66,15 @@ def create_server() -> object:
     ) -> str:
         """Scaffold a new service from a golden-path template."""
         return json.dumps(
-            scaffold_service(config, template_name=template_name, service_name=service_name,
-                           owner=owner, description=description), indent=2)
+            scaffold_service(
+                config,
+                template_name=template_name,
+                service_name=service_name,
+                owner=owner,
+                description=description,
+            ),
+            indent=2,
+        )
 
     return mcp
 

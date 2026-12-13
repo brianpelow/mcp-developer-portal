@@ -6,7 +6,9 @@ from mcpportal.clients.backstage import BackstageClient
 from mcpportal.core.config import PortalConfig
 
 
-def get_techdocs(config: PortalConfig, name: str, kind: str = "Component", namespace: str = "default") -> dict:
+def get_techdocs(
+    config: PortalConfig, name: str, kind: str = "Component", namespace: str = "default"
+) -> dict:
     """Fetch TechDocs documentation for a catalog entity."""
     client = BackstageClient(
         base_url=config.backstage_url,
@@ -95,5 +97,7 @@ def scaffold_service(
         "owner": owner,
         "industry_context": config.industry,
         "scaffold_params": scaffold_params,
-        "next_step": f"Submit to {config.backstage_url}/api/scaffolder/v2/tasks to create the service",
+        "next_step": (
+            f"Submit to {config.backstage_url}/api/scaffolder/v2/tasks to create the service"
+        ),
     }
