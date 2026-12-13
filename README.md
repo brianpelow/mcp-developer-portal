@@ -32,7 +32,7 @@ manufacturing who use Backstage as their engineering system of record.
 ## Quick start
 
 ```bash
-pip install mcp-developer-portal
+pip install git+https://github.com/brianpelow/mcp-developer-portal
 
 export BACKSTAGE_URL=https://your-backstage.example.com
 export BACKSTAGE_TOKEN=your_backstage_token
