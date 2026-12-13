@@ -40,6 +40,17 @@ export BACKSTAGE_TOKEN=your_backstage_token
 mcp-developer-portal
 ```
 
+## Trust boundary
+
+This server speaks MCP over stdio. It has no authentication of its own: it trusts the process that launched it, and any agent connected to that process can call every tool listed above. The MCP authorization specification applies to HTTP transports; a stdio server inherits the trust of its host. That is OWASP MCP07 (insufficient authentication and authorization) by design, so run it only inside a host you already trust, never exposed over a network.
+
+What it can reach:
+
+- **Backstage, with your token.** Catalog, TechDocs, ownership and dependency tools read through the Backstage API using `BACKSTAGE_TOKEN`. Every connected agent acts with that token's permissions.
+- **No writes today.** `scaffold_service_tool` validates the template and returns the parameters a Scaffolder request would use. It does not submit them. Wiring it to the Scaffolder API would turn an agent's request into a new repository with no authorization check beyond the token, so that step should require a named human approval before it is added.
+
+Built on FastMCP 4, which targets the MCP 2026-07-28 specification and still serves clients on earlier protocol versions.
+
 ## Configuration
 
 | Variable | Description | Required |

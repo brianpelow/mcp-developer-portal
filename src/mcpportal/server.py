@@ -22,8 +22,8 @@ def create_server() -> object:
         instructions=(
             "I provide access to your Backstage internal developer portal. "
             "I can search the service catalog, fetch TechDocs documentation, "
-            "look up service ownership, explore dependency graphs, and scaffold "
-            "new services from golden-path templates."
+            "look up service ownership, explore dependency graphs, and prepare "
+            "scaffolding requests from golden-path templates. I do not create services."
         ),
     )
 
@@ -64,7 +64,11 @@ def create_server() -> object:
         owner: str,
         description: str = "",
     ) -> str:
-        """Scaffold a new service from a golden-path template."""
+        """Prepare the parameters to scaffold a service from a golden-path template.
+
+        Validates the template and returns the Scaffolder request. It does not
+        submit it; nothing is created.
+        """
         return json.dumps(
             scaffold_service(
                 config,
