@@ -49,7 +49,9 @@ class BackstageClient:
             headers["Authorization"] = f"Bearer {self.token}"
         return headers
 
-    def search_catalog(self, query: str = "", kind: str = "", owner: str = "") -> list[CatalogEntity]:
+    def search_catalog(
+        self, query: str = "", kind: str = "", owner: str = ""
+    ) -> list[CatalogEntity]:
         """Search the Backstage catalog."""
         if not self.base_url:
             return _mock_catalog(query=query, kind=kind)
@@ -73,7 +75,9 @@ class BackstageClient:
                 results = [_parse_entity(e) for e in entities]
                 if query:
                     q = query.lower()
-                    results = [e for e in results if q in e.name.lower() or q in e.description.lower()]
+                    results = [
+                        e for e in results if q in e.name.lower() or q in e.description.lower()
+                    ]
                 return results
         except Exception:
             return _mock_catalog(query=query, kind=kind)
@@ -156,25 +160,61 @@ def _parse_template(data: dict[str, Any]) -> ScaffoldTemplate:
 
 def _mock_catalog(query: str = "", kind: str = "") -> list[CatalogEntity]:
     entities = [
-        CatalogEntity(kind="Component", name="payments-service", namespace="default",
-            description="ISO 20022 payment message processor", owner="payments-team",
-            lifecycle="production", tags=["fintech", "payments", "sox-inscope"],
+        CatalogEntity(
+            kind="Component",
+            name="payments-service",
+            namespace="default",
+            description="ISO 20022 payment message processor",
+            owner="payments-team",
+            lifecycle="production",
+            tags=["fintech", "payments", "sox-inscope"],
             annotations={"github.com/project-slug": "org/payments-service"},
-            relations=[{"type": "dependsOn", "targetRef": "component:default/fx-rate-service"}]),
-        CatalogEntity(kind="Component", name="fx-rate-service", namespace="default",
-            description="Real-time FX rate aggregation service", owner="trading-team",
-            lifecycle="production", tags=["fintech", "trading"],
-            annotations={"github.com/project-slug": "org/fx-rate-service"}, relations=[]),
-        CatalogEntity(kind="Component", name="audit-service", namespace="default",
-            description="Immutable audit trail service for SOX compliance", owner="platform-team",
-            lifecycle="production", tags=["fintech", "compliance", "sox"],
-            annotations={"github.com/project-slug": "org/audit-service"}, relations=[]),
-        CatalogEntity(kind="API", name="payments-api", namespace="default",
-            description="Payments REST API — OpenAPI 3.0", owner="payments-team",
-            lifecycle="production", tags=["api", "openapi"], annotations={}, relations=[]),
-        CatalogEntity(kind="System", name="trading-platform", namespace="default",
-            description="Core trading and payments platform", owner="platform-team",
-            lifecycle="production", tags=["fintech", "platform"], annotations={}, relations=[]),
+            relations=[{"type": "dependsOn", "targetRef": "component:default/fx-rate-service"}],
+        ),
+        CatalogEntity(
+            kind="Component",
+            name="fx-rate-service",
+            namespace="default",
+            description="Real-time FX rate aggregation service",
+            owner="trading-team",
+            lifecycle="production",
+            tags=["fintech", "trading"],
+            annotations={"github.com/project-slug": "org/fx-rate-service"},
+            relations=[],
+        ),
+        CatalogEntity(
+            kind="Component",
+            name="audit-service",
+            namespace="default",
+            description="Immutable audit trail service for SOX compliance",
+            owner="platform-team",
+            lifecycle="production",
+            tags=["fintech", "compliance", "sox"],
+            annotations={"github.com/project-slug": "org/audit-service"},
+            relations=[],
+        ),
+        CatalogEntity(
+            kind="API",
+            name="payments-api",
+            namespace="default",
+            description="Payments REST API — OpenAPI 3.0",
+            owner="payments-team",
+            lifecycle="production",
+            tags=["api", "openapi"],
+            annotations={},
+            relations=[],
+        ),
+        CatalogEntity(
+            kind="System",
+            name="trading-platform",
+            namespace="default",
+            description="Core trading and payments platform",
+            owner="platform-team",
+            lifecycle="production",
+            tags=["fintech", "platform"],
+            annotations={},
+            relations=[],
+        ),
     ]
     if query:
         q = query.lower()
@@ -212,13 +252,25 @@ All changes require peer review and automated testing before deployment.
 
 def _mock_templates() -> list[ScaffoldTemplate]:
     return [
-        ScaffoldTemplate(name="python-microservice", title="Python Microservice",
+        ScaffoldTemplate(
+            name="python-microservice",
+            title="Python Microservice",
             description="FastAPI service with uv, tests, CI/CD, and compliance artifacts",
-            tags=["python", "fastapi", "fintech"], owner="platform-team"),
-        ScaffoldTemplate(name="typescript-dashboard", title="TypeScript Dashboard",
+            tags=["python", "fastapi", "fintech"],
+            owner="platform-team",
+        ),
+        ScaffoldTemplate(
+            name="typescript-dashboard",
+            title="TypeScript Dashboard",
             description="Next.js dashboard with Tailwind, Vitest, and Backstage integration",
-            tags=["typescript", "nextjs"], owner="platform-team"),
-        ScaffoldTemplate(name="mcp-server", title="MCP Server",
+            tags=["typescript", "nextjs"],
+            owner="platform-team",
+        ),
+        ScaffoldTemplate(
+            name="mcp-server",
+            title="MCP Server",
             description="Model Context Protocol server with FastMCP and typed tools",
-            tags=["python", "mcp", "ai-agents"], owner="platform-team"),
+            tags=["python", "mcp", "ai-agents"],
+            owner="platform-team",
+        ),
     ]

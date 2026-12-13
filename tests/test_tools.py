@@ -1,7 +1,7 @@
 """Tests for MCP tool functions."""
 
 from mcpportal.core.config import PortalConfig
-from mcpportal.tools.catalog import search_catalog, get_entity, get_ownership, get_dependencies
+from mcpportal.tools.catalog import get_dependencies, get_entity, get_ownership, search_catalog
 from mcpportal.tools.docs import get_techdocs, list_templates, scaffold_service
 
 

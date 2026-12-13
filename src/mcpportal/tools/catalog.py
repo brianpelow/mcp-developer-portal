@@ -35,7 +35,9 @@ def search_catalog(config: PortalConfig, query: str = "", kind: str = "", owner:
     }
 
 
-def get_entity(config: PortalConfig, name: str, kind: str = "Component", namespace: str = "default") -> dict:
+def get_entity(
+    config: PortalConfig, name: str, kind: str = "Component", namespace: str = "default"
+) -> dict:
     """Get full details for a catalog entity."""
     client = BackstageClient(
         base_url=config.backstage_url,
@@ -100,13 +102,9 @@ def get_dependencies(config: PortalConfig, name: str, kind: str = "Component") -
     if not entity:
         return {"error": f"Entity not found: {name}"}
 
-    depends_on = [
-        r.get("targetRef", "") for r in entity.relations
-        if r.get("type") == "dependsOn"
-    ]
+    depends_on = [r.get("targetRef", "") for r in entity.relations if r.get("type") == "dependsOn"]
     depended_on_by = [
-        r.get("targetRef", "") for r in entity.relations
-        if r.get("type") == "dependencyOf"
+        r.get("targetRef", "") for r in entity.relations if r.get("type") == "dependencyOf"
     ]
 
     return {

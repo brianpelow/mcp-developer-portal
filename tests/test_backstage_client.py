@@ -4,7 +4,6 @@ from mcpportal.clients.backstage import (
     BackstageClient,
     _mock_catalog,
     _mock_templates,
-    _mock_techdocs,
 )
 
 

@@ -15,13 +15,41 @@ REPO_ROOT = Path(__file__).parent.parent
 def update_tool_manifest() -> None:
     """Write a manifest of all exposed MCP tools."""
     tools = [
-        {"name": "search_catalog_tool", "source": "backstage", "description": "Search catalog by name, kind, owner"},
-        {"name": "get_entity_tool", "source": "backstage", "description": "Get full entity details"},
-        {"name": "get_techdocs_tool", "source": "backstage_techdocs", "description": "Fetch TechDocs content"},
-        {"name": "get_ownership_tool", "source": "backstage", "description": "Look up service ownership"},
-        {"name": "get_dependencies_tool", "source": "backstage", "description": "Get dependency graph"},
-        {"name": "list_templates_tool", "source": "backstage", "description": "List scaffolding templates"},
-        {"name": "scaffold_service_tool", "source": "backstage_scaffolder", "description": "Create service from template"},
+        {
+            "name": "search_catalog_tool",
+            "source": "backstage",
+            "description": "Search catalog by name, kind, owner",
+        },
+        {
+            "name": "get_entity_tool",
+            "source": "backstage",
+            "description": "Get full entity details",
+        },
+        {
+            "name": "get_techdocs_tool",
+            "source": "backstage_techdocs",
+            "description": "Fetch TechDocs content",
+        },
+        {
+            "name": "get_ownership_tool",
+            "source": "backstage",
+            "description": "Look up service ownership",
+        },
+        {
+            "name": "get_dependencies_tool",
+            "source": "backstage",
+            "description": "Get dependency graph",
+        },
+        {
+            "name": "list_templates_tool",
+            "source": "backstage",
+            "description": "List scaffolding templates",
+        },
+        {
+            "name": "scaffold_service_tool",
+            "source": "backstage_scaffolder",
+            "description": "Create service from template",
+        },
     ]
     manifest = {
         "generated_at": datetime.utcnow().isoformat(),
@@ -38,6 +66,7 @@ def update_tool_manifest() -> None:
 def update_mock_catalog_stats() -> None:
     """Write stats about the mock catalog for documentation."""
     from mcpportal.clients.backstage import _mock_catalog, _mock_templates
+
     entities = _mock_catalog()
     templates = _mock_templates()
     stats = {
@@ -60,7 +89,9 @@ def refresh_changelog() -> None:
     today = date.today().isoformat()
     content = changelog.read_text()
     if today not in content:
-        content = content.replace("## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1)
+        content = content.replace(
+            "## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1
+        )
         changelog.write_text(content)
     print("[agent] Refreshed CHANGELOG timestamp")
 
