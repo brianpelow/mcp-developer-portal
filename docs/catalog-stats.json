@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-17T07:57:44.836606",
-  "date": "2026-12-17",
+  "generated_at": "2026-12-18T07:37:47.780949",
+  "date": "2026-12-18",
   "mock_entity_count": 5,
   "mock_template_count": 3,
   "entity_kinds": [
-    "System",
     "Component",
+    "System",
     "API"
   ],
   "template_names": [
