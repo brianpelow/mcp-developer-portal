@@ -12,7 +12,7 @@
 `mcp-developer-portal` is a Model Context Protocol server that exposes your
 Backstage internal developer portal to AI agents. It enables LLMs to query
 the service catalog, fetch TechDocs documentation, look up ownership, explore
-dependency graphs, and scaffold new services from golden-path templates.
+dependency graphs, and prepare scaffolding requests from golden-path templates.
 
 Built for platform engineering teams in regulated financial services and
 manufacturing who use Backstage as their engineering system of record.
@@ -21,13 +21,13 @@ manufacturing who use Backstage as their engineering system of record.
 
 | Tool | Description |
 |------|-------------|
-| `search_catalog` | Search the Backstage catalog by name, kind, or owner |
-| `get_entity` | Get full details for a catalog entity |
-| `get_techdocs` | Fetch TechDocs documentation for an entity |
-| `get_ownership` | Look up who owns a service or component |
-| `get_dependencies` | Get upstream and downstream dependencies |
-| `scaffold_service` | Create a new service from a golden-path template |
-| `list_templates` | List available scaffolding templates |
+| `search_catalog_tool` | Search the Backstage catalog by name, kind, or owner |
+| `get_entity_tool` | Get full details for a catalog entity |
+| `get_techdocs_tool` | Fetch TechDocs documentation for an entity |
+| `get_ownership_tool` | Look up who owns a service or component |
+| `get_dependencies_tool` | Get upstream and downstream dependencies |
+| `scaffold_service_tool` | Prepare, but not submit, a Scaffolder request for a template |
+| `list_templates_tool` | List available scaffolding templates |
 
 ## Quick start
 
@@ -39,6 +39,10 @@ export BACKSTAGE_TOKEN=your_backstage_token
 
 mcp-developer-portal
 ```
+
+## Sample data and failures
+
+Every result names its `source`. Without `BACKSTAGE_URL` that source is `sample`, and the catalog is illustrative. With it, a call that fails returns a tool error, and a missing entity returns "not found". Sample entries never stand in for either.
 
 ## Trust boundary
 
@@ -55,8 +59,9 @@ Built on FastMCP 4, which targets the MCP 2026-07-28 specification and still ser
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `BACKSTAGE_URL` | Backstage instance URL | Yes |
+| `BACKSTAGE_URL` | Backstage instance URL | For live data |
 | `BACKSTAGE_TOKEN` | Backstage API token | No |
+| `PORTAL_GITHUB_OWNER` | GitHub owner used in scaffold parameters | No |
 | `PORTAL_INDUSTRY` | Industry context (fintech/manufacturing) | No |
 
 ## Contributing

@@ -14,7 +14,7 @@ class PortalConfig(BaseModel):
     backstage_token: str = Field("", description="Backstage API token")
     industry: str = Field("fintech", description="Industry context")
     timeout_seconds: int = Field(30, description="HTTP client timeout")
-    use_mock: bool = Field(False, description="Use mock data when Backstage unavailable")
+    github_owner: str = Field("your-org", description="GitHub owner for scaffolded repos")
 
     @classmethod
     def from_env(cls) -> PortalConfig:
@@ -22,6 +22,7 @@ class PortalConfig(BaseModel):
             backstage_url=os.environ.get("BACKSTAGE_URL", ""),
             backstage_token=os.environ.get("BACKSTAGE_TOKEN", ""),
             industry=os.environ.get("PORTAL_INDUSTRY", "fintech"),
+            github_owner=os.environ.get("PORTAL_GITHUB_OWNER", "your-org"),
         )
 
     @property

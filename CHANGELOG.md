@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+## 2026-12-30
+
+### Fixed
+- Backstage failures returned sample services as if they were real.
+- Scaffolding reported a service as created when nothing had been submitted.
+- Names were put into request paths without escaping.
+- The README listed tools under the wrong names.
+
+### Changed
+- The GitHub owner used in scaffolds is configurable.
+
+### Added
+- First architecture decision record: sample data is labelled, and failure is an error.
+- Security policy.
+
+### Security
+- GitHub Actions are pinned to commit hashes, and workflows run with read-only tokens unless a job needs more.
+- The dependency lock file is committed, checked in CI and refreshed.
+
 ## [0.2.0] - 2026-12-13
 
 ### Changed
