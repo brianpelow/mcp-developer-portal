@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -52,7 +52,7 @@ def update_tool_manifest() -> None:
         },
     ]
     manifest = {
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "date": date.today().isoformat(),
         "tool_count": len(tools),
         "tools": tools,
@@ -70,11 +70,11 @@ def update_mock_catalog_stats() -> None:
     entities = _mock_catalog()
     templates = _mock_templates()
     stats = {
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "date": date.today().isoformat(),
         "mock_entity_count": len(entities),
         "mock_template_count": len(templates),
-        "entity_kinds": list({e.kind for e in entities}),
+        "entity_kinds": sorted({e.kind for e in entities}),
         "template_names": [t.name for t in templates],
     }
     out = REPO_ROOT / "docs" / "catalog-stats.json"

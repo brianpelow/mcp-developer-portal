@@ -16,7 +16,7 @@ def search_catalog(config: PortalConfig, query: str = "", kind: str = "", owner:
     entities = client.search_catalog(query=query, kind=kind, owner=owner)
 
     return {
-        "source": "backstage",
+        "source": client.source,
         "count": len(entities),
         "query": query or "*",
         "kind_filter": kind or "all",
@@ -50,7 +50,7 @@ def get_entity(
         return {"error": f"Entity not found: {kind}/{namespace}/{name}"}
 
     return {
-        "source": "backstage",
+        "source": client.source,
         "kind": entity.kind,
         "name": entity.name,
         "namespace": entity.namespace,
@@ -79,7 +79,7 @@ def get_ownership(config: PortalConfig, name: str, kind: str = "Component") -> d
     pagerduty = entity.annotations.get("pagerduty.com/service-id", "")
 
     return {
-        "source": "backstage",
+        "source": client.source,
         "name": name,
         "kind": kind,
         "owner": entity.owner,
@@ -108,7 +108,7 @@ def get_dependencies(config: PortalConfig, name: str, kind: str = "Component") -
     ]
 
     return {
-        "source": "backstage",
+        "source": client.source,
         "name": name,
         "kind": kind,
         "depends_on": depends_on,

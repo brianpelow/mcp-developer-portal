@@ -14,7 +14,7 @@ def test_search_catalog_returns_results() -> None:
     result = search_catalog(config)
     assert "entities" in result
     assert result["count"] > 0
-    assert result["source"] == "backstage"
+    assert result["source"] == "sample"
 
 
 def test_search_catalog_with_query() -> None:
@@ -64,7 +64,7 @@ def test_get_techdocs_returns_content() -> None:
     result = get_techdocs(config, name="payments-service")
     assert "content" in result
     assert len(result["content"]) > 0
-    assert result["source"] == "backstage_techdocs"
+    assert result["source"] == "sample"
 
 
 def test_list_templates_returns_templates() -> None:
@@ -85,7 +85,7 @@ def test_scaffold_service_valid_template() -> None:
     )
     assert "error" not in result
     assert result["service_name"] == "new-payments-api"
-    assert result["status"] == "ready"
+    assert result["status"] == "not_submitted"
 
 
 def test_scaffold_service_invalid_template() -> None:

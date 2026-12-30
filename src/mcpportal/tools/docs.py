@@ -16,9 +16,14 @@ def get_techdocs(
         timeout=config.timeout_seconds,
     )
     content = client.get_techdocs(kind=kind, namespace=namespace, name=name)
+    if content is None:
+        return {
+            "error": f"No TechDocs for {kind}/{namespace}/{name}",
+            "source": client.source,
+        }
 
     return {
-        "source": "backstage_techdocs",
+        "source": client.source,
         "name": name,
         "kind": kind,
         "namespace": namespace,
@@ -37,7 +42,7 @@ def list_templates(config: PortalConfig) -> dict:
     templates = client.list_templates()
 
     return {
-        "source": "backstage",
+        "source": client.source,
         "count": len(templates),
         "templates": [
             {
@@ -85,13 +90,13 @@ def scaffold_service(
             "name": service_name,
             "owner": owner,
             "description": description or f"A {config.industry} engineering service",
-            "repoUrl": f"github.com?owner=brianpelow&repo={service_name}",
+            "repoUrl": f"github.com?owner={config.github_owner}&repo={service_name}",
         },
     }
 
     return {
-        "source": "backstage_scaffolder",
-        "status": "ready",
+        "source": client.source,
+        "status": "not_submitted",
         "template": template_name,
         "service_name": service_name,
         "owner": owner,
